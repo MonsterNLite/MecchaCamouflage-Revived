@@ -34,7 +34,7 @@ function Get-NativeRuntimeBundle(
     $bridgeHash = (Get-FileHash `
         -Algorithm SHA256 `
         -LiteralPath $NativeBridgePath).Hash.ToLowerInvariant()
-    $profileEntries = @(
+    $unsortedProfileEntries = @(
         Get-ChildItem `
             -LiteralPath $RuntimeProfileDirectory `
             -Filter "*.json" `
@@ -46,9 +46,11 @@ function Get-NativeRuntimeBundle(
                         -Algorithm SHA256 `
                         -LiteralPath $_.FullName).Hash.ToLowerInvariant()
                 }
-            } |
-            Sort-Object -Property RelativePath -CaseSensitive
+            }
     )
+    $profileKeys = [string[]]@($unsortedProfileEntries | ForEach-Object { $_.RelativePath })
+    $profileEntries = [object[]]@($unsortedProfileEntries)
+    [System.Array]::Sort($profileKeys, $profileEntries, [System.StringComparer]::Ordinal)
     if ($profileEntries.Count -eq 0) {
         throw "Runtime bundle contains no mesh or image profiles."
     }

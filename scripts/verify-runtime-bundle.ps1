@@ -17,7 +17,7 @@ function Get-ExpectedRuntimeBundle {
     $bridgeHash = (Get-FileHash `
         -Algorithm SHA256 `
         -LiteralPath $BridgePath).Hash.ToLowerInvariant()
-    $profiles = @(
+    $unsortedProfiles = @(
         Get-ChildItem `
             -LiteralPath $ProfileDirectory `
             -Filter "*.json" `
@@ -29,9 +29,11 @@ function Get-ExpectedRuntimeBundle {
                         -Algorithm SHA256 `
                         -LiteralPath $_.FullName).Hash.ToLowerInvariant()
                 }
-            } |
-            Sort-Object -Property RelativePath -CaseSensitive
+            }
     )
+    $profileKeys = [string[]]@($unsortedProfiles | ForEach-Object { $_.RelativePath })
+    $profiles = [object[]]@($unsortedProfiles)
+    [System.Array]::Sort($profileKeys, $profiles, [System.StringComparer]::Ordinal)
     if ($profiles.Count -eq 0) {
         throw "No runtime profiles were found."
     }
