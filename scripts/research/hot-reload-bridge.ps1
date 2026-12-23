@@ -34,23 +34,17 @@ function Get-NativeRuntimeBundle(
     $bridgeHash = (Get-FileHash `
         -Algorithm SHA256 `
         -LiteralPath $NativeBridgePath).Hash.ToLowerInvariant()
-    $unsortedProfileEntries = @(
-        Get-ChildItem `
-            -LiteralPath $RuntimeProfileDirectory `
-            -Filter "*.json" `
-            -File |
-            ForEach-Object {
-                [pscustomobject]@{
-                    RelativePath = "mesh-profiles/$($_.Name)"
-                    Hash = (Get-FileHash `
-                        -Algorithm SHA256 `
-                        -LiteralPath $_.FullName).Hash.ToLowerInvariant()
-                }
-            }
-    )
-    $profileKeys = [string[]]@($unsortedProfileEntries | ForEach-Object { $_.RelativePath })
-    $profileEntries = [object[]]@($unsortedProfileEntries)
-    [System.Array]::Sort($profileKeys, $profileEntries, [System.StringComparer]::Ordinal)
+    $sortedProfiles = New-Object 'System.Collections.Generic.SortedDictionary[string, object]' ([System.StringComparer]::Ordinal)
+    foreach ($file in @(Get-ChildItem -LiteralPath $RuntimeProfileDirectory -Filter "*.json" -File)) {
+        $relativePath = "mesh-profiles/$($file.Name)"
+        $sortedProfiles[$relativePath] = [pscustomobject]@{
+            RelativePath = $relativePath
+            Hash = (Get-FileHash `
+                -Algorithm SHA256 `
+                -LiteralPath $file.FullName).Hash.ToLowerInvariant()
+        }
+    }
+    $profileEntries = @($sortedProfiles.Values)
     if ($profileEntries.Count -eq 0) {
         throw "Runtime bundle contains no mesh or image profiles."
     }

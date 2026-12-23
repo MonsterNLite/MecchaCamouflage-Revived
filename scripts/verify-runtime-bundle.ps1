@@ -17,23 +17,17 @@ function Get-ExpectedRuntimeBundle {
     $bridgeHash = (Get-FileHash `
         -Algorithm SHA256 `
         -LiteralPath $BridgePath).Hash.ToLowerInvariant()
-    $unsortedProfiles = @(
-        Get-ChildItem `
-            -LiteralPath $ProfileDirectory `
-            -Filter "*.json" `
-            -File |
-            ForEach-Object {
-                [pscustomobject]@{
-                    RelativePath = "mesh-profiles/$($_.Name)"
-                    Hash = (Get-FileHash `
-                        -Algorithm SHA256 `
-                        -LiteralPath $_.FullName).Hash.ToLowerInvariant()
-                }
-            }
-    )
-    $profileKeys = [string[]]@($unsortedProfiles | ForEach-Object { $_.RelativePath })
-    $profiles = [object[]]@($unsortedProfiles)
-    [System.Array]::Sort($profileKeys, $profiles, [System.StringComparer]::Ordinal)
+    $sortedProfiles = New-Object 'System.Collections.Generic.SortedDictionary[string, object]' ([System.StringComparer]::Ordinal)
+    foreach ($file in @(Get-ChildItem -LiteralPath $ProfileDirectory -Filter "*.json" -File)) {
+        $relativePath = "mesh-profiles/$($file.Name)"
+        $sortedProfiles[$relativePath] = [pscustomobject]@{
+            RelativePath = $relativePath
+            Hash = (Get-FileHash `
+                -Algorithm SHA256 `
+                -LiteralPath $file.FullName).Hash.ToLowerInvariant()
+        }
+    }
+    $profiles = @($sortedProfiles.Values)
     if ($profiles.Count -eq 0) {
         throw "No runtime profiles were found."
     }
