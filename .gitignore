@@ -1,0 +1,73 @@
+# Build artifacts
+/.build/
+/artifacts/
+/packages/
+*.obj
+*.pdb
+*.dll
+*.exe
+*.lib
+*.exp
+*.ilk
+*.dmp
+*.log
+*.trace
+*.tmp
+*.part
+*.so
+
+# Runtime/game artifacts
+/Chameleon/
+/Mods/
+/Binaries/
+/Content/
+*.pak
+*.ucas
+*.utoc
+*.sig
+*.usmap
+
+# Research tool artifacts
+/comparison_video/
+/src/csharp/**/bin/
+/src/csharp/**/obj/
+/tools/**/bin/
+/tools/**/obj/
+/third_party/UnrealMappingsDumper/**/x64/
+/third_party/UnrealMappingsDumper/**/Debug/
+/third_party/UnrealMappingsDumper/**/Release/
+
+# IDE / OS noise
+/.vs/
+/.vscode/
+/.idea/
+/.devspace/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+Thumbs.db
+Desktop.ini
+
+# CMake / Ninja
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+build.ninja
+.ninja_deps
+.ninja_log
+
+# Local config
+*.local.ps1
+*.local.ini
+/.env
+/.env.*
+.serena
+/.workbuddy/
+
+# Document draft artifacts
+PR*.md
+Releases*.md
+benchmark*.md
+

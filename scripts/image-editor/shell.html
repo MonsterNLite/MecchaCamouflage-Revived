@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-offline-editor>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <title>Meccha Camouflage</title>
+  <!-- styles -->
+  <style>
+    :root { --primary: #8bebbf; --hairline: #404a48; }
+    body { overflow: auto; background: #101515; }
+    header, main { max-width: 1240px; margin: auto; padding: 0 24px; }
+    header { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 30px auto 34px; }
+    h1 { margin: 0; font-size: 22px; line-height: 30px; }
+    header span { margin-right: auto; color: var(--primary); }
+    header select { width: auto; padding: 0 8px; }
+    main { padding-bottom: 36px; }
+    .image-settings-stack { grid-template-columns: minmax(0, 1.65fr) minmax(330px, 1fr); column-gap: 24px; }
+    .image-editor-section { grid-row: span 3; align-content: start; }
+    .settings-group { min-width: 0; background: #151b1b; }
+    .settings-group + #image-brush-section { margin-top: 0; }
+    .image-layer-list:empty { display: none; }
+    .image-layer-row { grid-template-columns: 100px minmax(0, 1fr); }
+    .image-editor-action-grid button { background-color: #283433; }
+    #toast { position: fixed; }
+    @media (max-width: 850px) {
+      .image-settings-stack { display: block; }
+      .settings-group + #image-brush-section { margin-top: 24px; }
+      header, main { padding-inline: 12px; }
+    }
+  </style>
+</head>
+<body class="editing">
+  <header>
+    <h1>Meccha Camouflage</h1>
+    <span data-i18n="image.offline.editor">Offline image editor</span>
+    <select id="editor-language" data-i18n-aria-label="language"></select>
+    <button id="export-png" class="primary" type="button">↓ PNG · 1024 × 512</button>
+  </header>
+  <main>
+    <!-- controls -->
+    <input type="file" id="preset-input" accept=".mcpreset" hidden>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <!-- crop -->
+  <!-- assets -->
+  <!-- scripts -->
+</body>
+</html>
